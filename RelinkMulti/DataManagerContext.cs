@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using GBFRDataTools.Database.Generated;
+using GBFRDataTools.Hashing;
 using gbfrelink.utility.manager.Interfaces;
 using Syroot.BinaryData;
 
@@ -44,9 +45,8 @@ public sealed class DataManagerContext(IDataManager dm) : IDisposable
 
 public static class DMCExtensions
 {
-    private static uint _seedId = 0xCAFEBEEF;
-
-    private static uint NextSeedId() => _seedId++;
+    private static uint ShopExtHash(string hash)
+        => XXHash32Custom.Hash($"SHOP_ENTRY_{hash}");
 
     extension(DataManagerContext dmc)
     {
@@ -62,7 +62,7 @@ public static class DMCExtensions
                         where tradeRow.SubKey == "BEF90A06" // Hidden 'Silver Centrum' entry, use as template
                         select (tradeRow, itmRow, imlRow)).First();
 
-            uint imlKey = NextSeedId();
+            uint imlKey = ShopExtHash(purchaseItem);
             string subKey = imlKey.ToString("X8");
             string itmKey = imlKey.ToString("X8");
 
@@ -130,7 +130,7 @@ public static class DMCExtensions
                         where tradeRow.SubKey == "F4391606"
                         select (tradeRow, itmRow, imlRow)).First();
 
-            uint imlKey = NextSeedId();
+            uint imlKey = ShopExtHash(purchaseItem);
             string subKey = imlKey.ToString("X8");
             string itmKey = imlKey.ToString("X8");
 
