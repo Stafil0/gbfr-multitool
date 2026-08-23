@@ -230,12 +230,34 @@ public class Mod : ModBase // <= Do not Remove.
                 }
             }
 
-            if (_configuration.GemConfig.AllowAllSigilSynth)
+            if (_configuration.GemConfig.Enabled)
             {
-                foreach (var row in dmc.GetTable<Gem>().Rows)
+                if (_configuration.GemConfig.AllowAllSigilSynth)
                 {
-                    row.CantGemMix = 0;
-                    row.CantSell = 0;
+                    foreach (var row in dmc.GetTable<Gem>().Rows)
+                    {
+                        row.CantGemMix = 0;
+                        row.CantSell = 0;
+                    }
+                }
+
+                if (_configuration.GemConfig.AlwaysGrandSuccess)
+                {
+                    foreach (var row in dmc.GetTable<GemMixSuccess>().Rows)
+                    {
+                        row.GreatSuccessChanceWeight = 0;
+                        row.GrandSuccessChanceWeight = row.GrandSuccessChanceWeight > 0 ? 10_000u : 0;
+                    }
+                }
+
+                foreach (var row in dmc.GetTable<GemMixRupi>().Rows)
+                {
+                    row.RupiCost = (uint)(_configuration.GemConfig.SynthGoldCostMult * row.RupiCost);
+                }
+
+                foreach (var row in dmc.GetTable<GemMixTicket>().Rows)
+                {
+                    row.TicketCost = (int)(_configuration.GemConfig.SynthVoucherCostMult * row.TicketCost);
                 }
             }
 

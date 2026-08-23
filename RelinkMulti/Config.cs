@@ -178,10 +178,34 @@ public class EnemyConfig
 [DisplayName("Sigil")]
 public class GemConfig
 {
+    [Description("Enable sigil mods")]
+    [DefaultValue(false)]
+    [Display(Order = 0)]
+    public bool Enabled { get; set; } = false;
+
     [DisplayName("⚖️ All all sigils in Synth")]
     [Description("[Unbalanced] Allow all sigils to be used in synthesis. Illegal sigils can be created.")]
     [DefaultValue(false)]
+    [Display(Order = 1)]
     public bool AllowAllSigilSynth { get; set; } = false;
+
+    [DisplayName("Always grand success")]
+    [Description("Synth result is always grand success")]
+    [DefaultValue(false)]
+    [Display(Order = 2)]
+    public bool AlwaysGrandSuccess { get; set; } = false;
+
+    [DisplayName("Synth Rupi cost mult")]
+    [Description("Synth Rupi cost multiplier")]
+    [DefaultValue(false)]
+    [Display(Order = 3)]
+    public double SynthGoldCostMult { get; set; } = 1;
+
+    [DisplayName("Synth voucher cost mult")]
+    [Description("Synth voucher cost multiplier")]
+    [DefaultValue(false)]
+    [Display(Order = 4)]
+    public double SynthVoucherCostMult { get; set; } = 1;
 }
 
 [DisplayName("Weapon Crafting")]
