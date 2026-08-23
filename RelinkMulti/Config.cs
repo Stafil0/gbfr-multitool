@@ -105,41 +105,49 @@ public class TradeConfig
     [DisplayName("Replace warpath with Awakening+")]
     [Description("Replace warpath with Awakening+ in Seiro's Knickknack Shack")]
     [DefaultValue(false)]
+    [Display(Order = 1)]
     public bool WarpathIsAwakeningPlus { get; set; } = false;
 
     [DisplayName("Unlimited stock")]
     [Description("Remove stock cap on all items in shop")]
     [DefaultValue(false)]
+    [Display(Order = 2)]
     public bool UnlimitedStock { get; set; } = false;
 
     [DisplayName("Azurite shards per splendor")]
     [Description("Change trade ratio of azurite shards per azurite splendor")]
     [DefaultValue(30)]
+    [Display(Order = 3)]
     public int AzuriteShardPerSplendor { get; set; } = 30;
 
     [DisplayName("Dalia Badge is Rafale Coin")]
     [Description("Replace Silver/Gold Dalia Badge costs with Rafale coins")]
     [DefaultValue(false)]
+    [Display(Order = 4)]
     public bool DaliaIsRafaleCoin { get; set; } = false;
 
     [DisplayName("⚖️ Remove quest pre-req on shop")]
     [Description("[Unbalanced] This is not balanced at all, some debug shop entries get revealed with this option")]
     [DefaultValue(false)]
+    [Display(Order = 5)]
     public bool NoQuestPrereq { get; set; } = false;
 
     [DisplayName("No shop rotation")]
     [Description("Reveals all rotating shop options permanently")]
     [DefaultValue(false)]
+    [Display(Order = 6)]
     public bool NoShopRotation { get; set; } = false;
 
     [DisplayName("Sell voucher for Rafale Coin")]
     [Description("Sell X vouchers for 1 rafale Coin, 0 = disabled")]
     [DefaultValue(0)]
+    [Display(Order = 7)]
     public int SellVoucherForRafaleCoin { get; set; } = 0;
 
     [DisplayName("⚖️ Add special sigils to treasure trade")]
     [Description("[Unbalanced] Add special sigils to treasure trade, crab related sigils will change in level once purchased")]
     [DefaultValue(false)]
+    [Display(Order = 8)]
     public bool AddSpecialSigils { get; set; } = false;
 }
 
