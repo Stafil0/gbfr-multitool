@@ -206,6 +206,18 @@ public class GemConfig
     [DefaultValue(false)]
     [Display(Order = 4)]
     public double SynthVoucherCostMult { get; set; } = 1;
+
+    [DisplayName("💉 Select sigil synth result")]
+    [Description("[Code injection] Allow selection of sigil synth result, previewed sigil is always the result")]
+    [DefaultValue(false)]
+    [Display(Order = 5)]
+    public bool AllowSigilSelection { get; set; } = false;
+
+    [DisplayName("💉 Predict sigil synth result")]
+    [Description("[Code injection] Allow prediction of sigil synth result, preview snaps to predicted sigil result")]
+    [DefaultValue(false)]
+    [Display(Order = 6)]
+    public bool AllowSigilPrediction { get; set; } = false;
 }
 
 [DisplayName("Weapon Crafting")]

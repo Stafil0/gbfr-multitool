@@ -5,8 +5,7 @@ using RelinkMulti.Configuration;
 using gbfrelink.utility.manager.Interfaces;
 using GBFRDataTools.Database.Generated;
 using GBFRDataTools.Hashing;
-
-
+using NenTools.Reloaded.ScanManager.Interfaces;
 
 #if DEBUG
 using System.Diagnostics;
@@ -33,7 +32,11 @@ public class Mod : ModBase // <= Do not Remove.
     /// <summary>
     /// Provides access to the Reloaded logger.
     /// </summary>
-    private readonly ILogger _logger;
+    private ILogger _logger
+    {
+        get => Logger.Instance;
+        set => Logger.Instance = value;
+    }
 
     /// <summary>
     /// Entry point into the mod, instance that created this class.
@@ -44,6 +47,8 @@ public class Mod : ModBase // <= Do not Remove.
     /// Provides access to this mod's configuration.
     /// </summary>
     private Config _configuration;
+
+    private IUserDefinedParams _userDefinedParams = null!;
 
     /// <summary>
     /// The configuration of the currently executing mod.
@@ -71,6 +76,32 @@ public class Mod : ModBase // <= Do not Remove.
         // and some other neat features, override the methods in ModBase.
 
         _logger.WriteLine($"[{_modConfig.ModId}] Initializing...");
+
+        var scanManagerRef = _modLoader.GetController<IScanManager>();
+        if (!scanManagerRef.TryGetTarget(out IScanManager? scanManager))
+        {
+            _logger.WriteLine($"[{_modConfig.ModId}] IScanManager not found?", System.Drawing.Color.Red);
+            return;
+        }
+
+        var userDefinedParamsRef = _modLoader.GetController<IUserDefinedParams>();
+        if (!userDefinedParamsRef.TryGetTarget(out _userDefinedParams!))
+        {
+            _logger.WriteLine($"[{_modConfig.ModId}] IUserDefinedParams not found?", System.Drawing.Color.Red);
+            return;
+        }
+
+        scanManager.InitializeScans(
+            Path.Combine(_modLoader.GetDirectoryForModId(_modConfig.ModId), "Signatures"),
+            _modConfig.ModId
+        );
+        string sourceGroup = _userDefinedParams.IsEndlessRagnarok() ? "granblue_fantasy_relink_er" : "granblue_fantasy_relink";
+        GemMixing.GemMixingHooks.Hook(
+            (id, onSuccess, onFail) => scanManager.AddScan(id, sourceGroup, onSuccess, onFail),
+            _hooks!,
+            _configuration.GemConfig
+        );
+
         IDataManager dm;
         var ret = _modLoader.GetController<IDataManager>()!.TryGetTarget(out dm!);
         if (ret != false)
