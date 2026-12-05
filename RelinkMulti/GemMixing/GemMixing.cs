@@ -69,7 +69,9 @@ public unsafe static class GemMixingHooks
             var iv = (GemInventoryEntry*)inventoryMap[sigil];
             var val = ((GemEntry*)itemMap[iv->GemId])->GemId; // IDK why this is here, decompiler shows that it makes a round trip to get the same value out?
 
-            return ((ulong)iv->Skill1Hash + iv->Skill2Hash, val);
+            // 2.1.1 counts the empty-trait hash as 0 in the pair sum.
+            static ulong h(uint x) => x == 0x887AE0B0u ? 0 : x; // empty trait hash
+            return (h(iv->Skill1Hash) + h(iv->Skill2Hash), val);
         }
 
         var (traitSum1, val1) = partialSum(sigil1);
@@ -140,7 +142,10 @@ public unsafe static class GemMixingHooks
 
         Span<uint> arr = new((void*)bufferStart, (int)bufferSize);
 
-        int idx = Math.Clamp(GemMixContext->SelectedIndex, 0, (int)GemMixContext->SkillCombos);
+        int combos = Math.Min((int)GemMixContext->SkillCombos, 12); // SkillEntries holds 12
+        if (combos <= 0)
+            return;
+        int idx = Math.Clamp(GemMixContext->SelectedIndex, 0, combos - 1);
         arr[0] = GemMixContext->SkillEntry[idx].Skill1Hash;
         arr[1] = GemMixContext->SkillEntry[idx].Skill2Hash;
     }
